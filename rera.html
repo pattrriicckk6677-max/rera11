@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> بورسعيد للشحن والنقل والتوصيل</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: rgb(246, 243, 250);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem ;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero .cta-button {
+            display: inline-block;
+            background: rgb(244, 241, 241);
+            color: #1e3a8a;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .hero .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: #f0f9ff;
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e3a8a;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            background: #fdfefe;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            line-height: 2;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(30,58,138,0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(30,58,138,0.3);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .pricing-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .pricing-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .pricing-table th {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 1.5rem;
+            font-size: 1.2rem;
+            text-align: right;
+        }
+
+        .pricing-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 1.1rem;
+        }
+
+        .pricing-table tr:hover {
+            background: #f0f9ff;
+        }
+
+        .pricing-table .price {
+            color: #1e3a8a;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .contact-section .section-title::after {
+            background: white;
+        }
+
+        .contact-info {
+            font-size: 2rem;
+            margin: 2rem 0;
+            font-weight: 600;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .call-button {
+            display: inline-block;
+            background: white;
+            color: #1e3a8a;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            margin-top: 1rem;
+        }
+
+        .call-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: #f0f9ff;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 1rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.3rem;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                padding: 2rem;
+                font-size: 1rem;
+            }
+
+            .pricing-table th,
+            .pricing-table td {
+                padding: 1rem;
+                font-size: 0.95rem;
+            }
+
+            .contact-info {
+                font-size: 1.5rem;
+            }
+
+            iframe {
+                height: 300px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>بورسعيد للشحن و النقل و التوصيل</h1>
+            <p class="tagline">سرعة، أمان، وثقة في كل شحنة</p>
+            <a href="#contact" class="cta-button">اتصل بنا الآن</a>
+        </div>
+    </section>
+
+    <section class="section fade-in">
+        <h2 class="section-title">فيديو تعريفي</h2>
+        <div style="max-width: 900px; margin: 0 auto 4rem; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+            <iframe src="https://drive.google.com/file/d/16xlNJdzpECYWy11a-O3KuxE5oT59wAoy/preview" width="100%" height="500" allow="autoplay" style="border: none; display: block;"></iframe>
+        </div>
+    </section>
+
+    <section class="section fade-in">
+        <h2 class="section-title">من نحن</h2>
+        <div class="about-content">
+            <p>
+                <strong>شركة بورسعيد للشحن والنقل والتوصيل</strong> هي الخيار الأمثل لجميع احتياجاتك في الشحن والنقل والتوصيل. 
+                نحن نفخر بتقديم خدمات متميزة تجمع بين <strong>السرعة الفائقة</strong> و<strong>الأمان الكامل</strong> 
+                لضمان وصول شحناتك في الوقت المحدد وبحالة ممتازة.
+            </p>
+            <p>
+                نلتزم بأعلى معايير الجودة والاحترافية، مع فريق عمل مدرب ومتخصص يعمل على مدار الساعة 
+                لخدمتكم. نقدم <strong>أسعاراً تنافسية</strong> تناسب جميع الميزانيات، مع <strong>خدمة عملاء مميزة</strong> 
+                تضمن رضاكم التام.
+            </p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>أمان كامل</h3>
+                <p>نضمن سلامة شحناتك بأعلى معايير الأمان</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>سرعة فائقة</h3>
+                <p>توصيل سريع في أقل وقت ممكن</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <h3>التزام بالمواعيد</h3>
+                <p>دقة في المواعيد واحترام لوقتك</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>أسعار تنافسية</h3>
+                <p>أفضل الأسعار في السوق</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3>خدمة عملاء مميزة</h3>
+                <p>دعم فني متواصل على مدار الساعة</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fade-in">
+        <h2 class="section-title">خدماتنا</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>🚚 شحن داخلي</h3>
+                <p>خدمات شحن داخل المحافظة بسرعة وأمان تام مع تتبع مباشر للشحنة</p>
+            </div>
+            <div class="service-card">
+                <h3>📦 نقل بضائع</h3>
+                <p>نقل البضائع بجميع أحجامها وأوزانها بأعلى معايير الجودة والسلامة</p>
+            </div>
+            <div class="service-card">
+                <h3>🏃 توصيل طلبات</h3>
+                <p>توصيل سريع للطلبات والمشتريات إلى باب منزلك في أسرع وقت</p>
+            </div>
+            <div class="service-card">
+                <h3>🗺️ توصيل لجميع المحافظات</h3>
+                <p>نغطي جميع محافظات مصر بشبكة توصيل واسعة وموثوقة</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fade-in">
+        <h2 class="section-title">أسعار الشحن</h2>
+        <div class="pricing-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>نوع الخدمة</th>
+                        <th>السعر</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>داخل نفس المحافظة</td>
+                        <td class="price">30 جنيه</td>
+                    </tr>
+                    <tr>
+                        <td>بين المحافظات (قريبة)</td>
+                        <td class="price">50 جنيه</td>
+                    </tr>
+                    <tr>
+                        <td>بين المحافظات (بعيدة)</td>
+                        <td class="price">70 جنيه</td>
+                    </tr>
+                    <tr>
+                        <td>شحن سريع (نفس اليوم)</td>
+                        <td class="price">100 جنيه</td>
+                    </tr>
+                    <tr>
+                        <td>شحن بضائع ثقيلة (للطن)</td>
+                        <td class="price">حسب الوزن والمسافة</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section fade-in">
+        <h2 class="section-title">تواصل معنا</h2>
+        <div class="contact-info">
+            <p>📱 للاستفسار والحجز:</p>
+            <a href="tel:01010114033">01010114033</a>
+        </div>
+        <a href="tel:01010114033" class="call-button">اتصل الآن</a>
+    </section>
+
+    <footer>
+        <p>© 2026 شركة بورسعيد للشحن والنقل والتوصيل – جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+:\Users\NEW LAP\Downloads\WhatsApp Video 2026-02-13 at 11.19.33 PM.mp4
